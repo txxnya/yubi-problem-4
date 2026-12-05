@@ -1,10 +1,12 @@
+
 .PHONY: run test benchmark
 
 run:
-	PYTHONPATH=src python -m voiceguard.cli audit --input data/sample_calls.jsonl --output audit-results.jsonl --errors audit-errors.jsonl
+	PYTHONPATH=src python3 -m voiceguard.cli audit --input data/sample_calls.jsonl --output audit-results.jsonl --errors audit-errors.jsonl
 
 test:
-	PYTHONPATH=src python -m unittest discover -s tests -v
+	PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 benchmark:
-	PYTHONPATH=src python scripts/run_benchmark.py --calls 100000
+	PYTHONPATH=src python3 scripts/run_benchmark.py --calls 100000
+

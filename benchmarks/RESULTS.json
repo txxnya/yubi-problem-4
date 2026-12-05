@@ -1,0 +1,13 @@
+{
+  "calls_processed": 100000,
+  "pass": 85000,
+  "review": 10000,
+  "block": 5000,
+  "invalid_records": 0,
+  "elapsed_seconds": 2.0485,
+  "throughput_calls_per_second": 48815.53,
+  "latency_p50_ms_sampled": 0.0169,
+  "latency_p95_ms_sampled": 0.0403,
+  "workload": "synthetic-mixed-policy-cases",
+  "generated_calls": 100000
+}

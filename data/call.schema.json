@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VoiceGuard Call Record",
+  "type": "object",
+  "required": ["call_id", "agent_id", "started_at", "transcript"],
+  "properties": {
+    "call_id": {"type": "string", "minLength": 1},
+    "agent_id": {"type": "string", "minLength": 1},
+    "started_at": {"type": "string", "minLength": 1},
+    "asr_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "transcript_complete": {"type": "boolean", "default": true},
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["speaker", "text", "at_ms"],
+        "properties": {
+          "speaker": {"enum": ["agent", "customer", "system"]},
+          "text": {"type": "string", "minLength": 1},
+          "at_ms": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "at_ms"],
+        "properties": {
+          "type": {"type": "string", "minLength": 1},
+          "at_ms": {"type": "integer", "minimum": 0}
+        }
+      },
+      "default": []
+    }
+  }
+}

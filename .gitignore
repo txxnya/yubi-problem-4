@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+audit-results.jsonl
+audit-errors.jsonl
+output/
